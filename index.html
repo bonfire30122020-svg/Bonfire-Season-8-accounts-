@@ -28,7 +28,7 @@ h1{font-family:"Playfair Display",Georgia,serif;font-size:24px;margin:0 0 4px}h2
 .s{color:var(--mut);font-size:13px;margin:0 0 10px}
 label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:14px 0 5px;letter-spacing:.03em}
 .pwwrap{position:relative;display:block}.pwwrap input{padding-right:64px}.pwtg{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 12px Poppins,system-ui,sans-serif;cursor:pointer;opacity:.7}.pwtg:hover{opacity:1;background:rgba(0,0,0,.05)}
-input[type=text],input[type=password],input[type=tel],input[type=date]{width:100%;height:50px;padding:0 14px;border:2px solid var(--bd);border-radius:14px;background:#fffdf9;color:var(--ink);font:500 16px Poppins,system-ui,sans-serif;transition:.2s}
+input[type=text],input[type=password],input[type=tel],input[type=date],input[type=search]{width:100%;height:50px;padding:0 14px;border:2px solid var(--bd);border-radius:14px;background:#fffdf9;color:var(--ink);font:500 16px Poppins,system-ui,sans-serif;transition:.2s}
 input:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 4px #f7931e2e}
 .ck{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.ck label{margin:0;display:flex;gap:8px;align-items:center;padding:10px 12px;border:2px solid var(--bd);border-radius:12px;font-size:13px;color:var(--ink);letter-spacing:0}
 .ck input{accent-color:var(--rd);width:18px;height:18px}
@@ -105,6 +105,16 @@ body>#pdf{display:block!important;color:#2a1810;font:10.5px/1.45 Poppins,system-
 #pdf tbody tr.tot td{background:#ffe9c7;font-weight:700;border-bottom:2px solid var(--or)}
 #pdf .n{text-align:right;white-space:nowrap}.none{color:var(--mut);margin:0}
 .rf{margin-top:22px;padding-top:8px;border-top:1px solid #f0e0cc;text-align:center;color:var(--mut);font-size:9.5px}}
+
+input.sq{-webkit-appearance:none;appearance:none;height:46px;margin:0 0 12px;padding-left:42px;font-size:15px;background:#fffdf9 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238a6f5f' stroke-width='2.4' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") no-repeat 14px center}
+.trail{flex-basis:100%;font-size:11px;color:var(--mut);margin:2px 0 0;line-height:1.4}.ph+.trail{margin:4px 0 8px}
+.st.ed{background:#fff1de;color:#b25b00}.lgrow .st{flex:none;min-width:62px;text-align:center}
+.dnw{display:flex;justify-content:center;margin:2px 0 10px}.dn{width:210px;max-width:70%;height:auto}
+.lg{display:grid;grid-template-columns:12px 1fr auto;gap:3px 10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.lg:last-child{border-bottom:0}.lg i{width:12px;height:12px;border-radius:4px}.lg em{font-style:normal;color:var(--mut);font-size:12px;margin-left:4px}.lg b{text-align:right}
+.lg .lb,.lg small{grid-column:2/4}.lg small{color:var(--mut);font-size:12px}
+.lb{height:6px;border-radius:6px;background:#f6ebdc;overflow:hidden}.lb u{display:block;height:100%;border-radius:6px;text-decoration:none}
+.hb{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:13px}.hb span{color:var(--mut);font-weight:600}.hb .lb{height:12px;border-radius:8px}.hb b{min-width:84px;text-align:right}
 </style></head><body><div id="embers"></div>
 <div class="conn" id="conn"><i></i><b>Connecting</b></div>
 <main id="login" class="wrap">
@@ -117,15 +127,15 @@ body>#pdf{display:block!important;color:#2a1810;font:10.5px/1.45 Poppins,system-
 </main>
 <div id="app" class="wrap wide hide">
   <header class="hd"><img class="logo" alt="Bonfire"><div class="pimg" id="hAv"></div><div class="who"><b id="hello"></b><span class="chip m" id="perm"></span></div><button class="g sm" id="logout">Sign out</button></header>
-  <section id="vOverview" class="view hide"><button class="full" id="pdfAll" style="margin:0 0 14px">Export PDF report</button><div id="ovw"></div></section>
+  <section id="vOverview" class="view hide"><button class="full" id="pdfAll" style="margin:0 0 14px">Export PDF report</button><input type="search" class="sq" id="qOv" placeholder="Search everything: dealer, sponsor, category, amount..." autocomplete="off" aria-label="Search everything"><div id="ovw"></div></section>
   <section id="vRevenue" class="view hide">
     <div class="card"><h2>Ticket revenue (automatic)</h2><p class="s">Tickets issued in the gate pass app: <b id="tkN">0</b></p><p class="s">Price per ticket: <b id="tpShow"></b></p><p class="s">Ticket revenue: <b id="tkR"></b></p>
       <div id="tpEdit" class="hide"><label for="tpIn">SET TICKET PRICE (ADMIN ONLY)</label><input type="text" id="tpIn" inputmode="decimal"><button class="full" id="tpSave">Save price</button><div class="msg" id="tpmsg"></div></div></div>
-    <div id="rsum"></div><div id="rlist"></div>
+    <div id="rsum"></div><input type="search" class="sq" id="qRev" placeholder="Search sponsor, source, collector, remarks, amount..." autocomplete="off" aria-label="Search revenue"><div id="rlist"></div>
   </section>
   <section id="vExpenditure" class="view hide">
     <div class="fl" id="xfl"><button class="fc on" data-f="all">All</button><button class="fc" data-f="unpaid">Unpaid</button><button class="fc" data-f="paid">Paid</button></div>
-    <button class="g" id="pdfExp" style="width:100%;margin-bottom:12px">Export expenses as PDF</button><div id="xlist"></div>
+    <button class="g" id="pdfExp" style="width:100%;margin-bottom:12px">Export expenses as PDF</button><input type="search" class="sq" id="qExp" placeholder="Search dealer, category, remarks, amount..." autocomplete="off" aria-label="Search expenditure"><div id="xlist"></div>
   </section>
   <section id="vEntry" class="view hide">
   <div class="fl" id="efl"><button class="fc on" data-e="rev">Revenue Entry</button><button class="fc" data-e="exp">Expenditure Entry</button></div>
@@ -135,7 +145,7 @@ body>#pdf{display:block!important;color:#2a1810;font:10.5px/1.45 Poppins,system-
       <label for="sName">SPONSOR NAME</label><input type="text" id="sName" autocomplete="off">
       <button class="full" id="sAddBtn">Add sponsor</button><div class="msg" id="sMsg"></div></div>
     <div class="card" id="saBox"><h2 id="saTitle">Add sponsor amount</h2>
-      <label for="sSel">SPONSOR</label><select id="sSel"></select>
+      <label for="qSp">FIND SPONSOR</label><input type="search" class="sq" id="qSp" placeholder="Type to filter sponsors..." autocomplete="off"><label for="sSel">SPONSOR</label><select id="sSel"></select>
       <div class="row"><div><label for="sAmt">AMOUNT</label><input type="text" id="sAmt" inputmode="decimal"></div><div><label for="sDate">DATE</label><input type="date" id="sDate"></div>
       <div><label for="sBy">COLLECTED BY</label><input type="text" id="sBy" autocomplete="off"></div><div><label for="saMode">PAYMENT MODE</label><select id="saMode"><option>Online</option><option>Offline</option></select></div></div>
       <label for="saNote">REMARKS</label><input type="text" id="saNote" autocomplete="off">
@@ -169,7 +179,7 @@ body>#pdf{display:block!important;color:#2a1810;font:10.5px/1.45 Poppins,system-
       <button class="full" id="smSave">Save expenditure</button><button class="g full hide" id="smCancel">Cancel edit</button><div class="msg" id="smMsg"></div></div>
     </div>
     <div class="card" id="pBox"><h2>Add payment</h2>
-      <label for="pSel">EXPENDITURE</label><select id="pSel"></select>
+      <label for="qPay">FIND EXPENDITURE</label><input type="search" class="sq" id="qPay" placeholder="Type dealer or category to filter..." autocomplete="off"><label for="pSel">EXPENDITURE</label><select id="pSel"></select>
       <div class="row"><div><label for="pAmt">AMOUNT</label><input type="text" id="pAmt" inputmode="decimal"></div><div><label for="pDate">DATE</label><input type="date" id="pDate"></div>
       <div><label for="pBy">PAID BY</label><input type="text" id="pBy" autocomplete="off"></div><div><label for="pMode">PAYMENT MODE</label><select id="pMode"><option>Online</option><option>Offline</option></select></div></div>
       <label for="pNote">REMARKS</label><input type="text" id="pNote" autocomplete="off">
@@ -182,7 +192,13 @@ body>#pdf{display:block!important;color:#2a1810;font:10.5px/1.45 Poppins,system-
       <label for="nPh">PHONE NUMBER</label><input type="tel" id="nPh" autocomplete="off" inputmode="tel">
       <label for="nAcc">ACCOUNTS ACCESS</label><select id="nAcc"><option value="view">View all</option><option value="exp">Expenditure view</option><option value="edit">Edit</option><option value="all">All access</option></select>
       <button class="full" id="addUser">Create login</button><div class="msg" id="umsg"></div><div class="cred hide" id="cred"></div></div>
-    <div id="ulist"></div>
+    <input type="search" class="sq" id="qAcc" placeholder="Search name, login ID or phone..." autocomplete="off" aria-label="Search users"><div id="ulist"></div>
+  </section>
+  <section id="vLog" class="view hide">
+    <div class="card"><h2>Activity log</h2><p class="s">Who added, edited or deleted what, and when. Newest first. Only the admin can see this.</p></div>
+    <div class="fl" id="lfl"><button class="fc on" data-l="all">All</button><button class="fc" data-l="add">Added</button><button class="fc" data-l="edit">Edited</button><button class="fc" data-l="delete">Deleted</button></div>
+    <input type="search" class="sq" id="qLog" placeholder="Search person, item, amount..." autocomplete="off" aria-label="Search activity log">
+    <div id="llist"></div>
   </section>
   <section id="vProfile" class="view hide">
     <div class="note hide" id="noacc">You do not have accounts access yet. Ask the admin to give you access.</div>
@@ -300,8 +316,43 @@ let D={rev:{},exp:{},cr:{},ce:{},set:{},sp:{},sm:{}},unD=null,unP=null,NP=0,cur=
 const rcats=()=>({sponsors:{name:"Sponsors"},other:{name:"Other"},...D.cr}),paid=x=>(+x.adv||0)+Object.values(x.pays||{}).reduce((s,p)=>s+(+p.amt||0),0);
 const tkRev=()=>NP*(+D.set.tp||0),sum=a=>a.reduce((s,x)=>s+x,0),byAt=a=>a.sort((x,y)=>(y.at||"").localeCompare(x.at||"")),isoNow=()=>new Date().toISOString();
 const modeSel=v=>["Online","Offline"].map(m=>`<option${m===v?" selected":""}>${m}</option>`).join("");
-function unsubD(){if(unD){unD();unD=null}if(unP){unP();unP=null}}
-function sub(){unsubD();NP=0;const u0=sess();if(u0&&cRev(u0))unP=onValue(ref(db,"passes"),x=>{const v=x.val();NP=v?Object.keys(v).length:0;draw()},()=>{});unD=onValue(ref(db,P),x=>{const v=x.val()||{},c=v.cats||{};D={rev:v.rev||{},exp:v.exp||{},cr:c.rev||{},ce:c.exp||{},set:v.set||{},sp:v.sponsors||{},sm:v.small||{}};draw()},()=>{})}
+const LOGP="acct8log",PAL=["#F7931E","#E8453C","#B5179E","#FFB627","#1f9d55","#4361ee","#12a4a4","#8d5a3b","#d6336c","#7b8794"];
+let unL=null,LG={},lf="all";const Q={ov:"",rev:"",exp:"",acc:"",log:"",sp:"",pay:""};
+const mt=(q,...f)=>{const h=f.join(" ").toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>h.includes(t))};
+const nomatch=q=>`<div class="empty">No match for \u201c${esc(q)}\u201d.</div>`;
+/* activity log: who did what and when (admin reads it in the Log tab) */
+async function logAct(act,kind,desc){const u=sess();if(!u)return;try{await store.put(LOGP,nid(),{at:isoNow(),by:u.name,byId:u.id,act,kind,desc})}catch(e){}}
+const chg=(o,n,F)=>F.map(([k,l,f])=>{const a=o[k]==null?"":o[k],b=n[k]==null?"":n[k];if(String(a)===String(b))return"";const g=v=>f?f(v):(v===""?"-":v);return l+": "+g(a)+" \u2192 "+g(b)}).filter(Boolean).join("; ");
+const lg=(old,rec,F,head)=>head+(old?" \u2014 "+(chg(old,rec,F)||"no field changed"):"");
+const FSA=[["name","Sponsor"],["amt","Amount",v=>inr(v)],["date","Date",v=>fd(v)],["col","Collected by"],["mode","Mode"],["note","Remarks"]];
+const FRV=[["cat","Category",c=>(rcats()[c]||{name:c}).name],["name","Source"],["amt","Amount",v=>inr(v)],["date","Date",v=>fd(v)],["col","Collected by"],["mode","Mode"],["note","Remarks"]];
+const FEX=[["cat","Category",c=>(ecats()[normC(c)]||{name:c}).name],["dealer","Dealer"],["cost","Total cost",v=>inr(v)],["adv","Advance",v=>inr(v)],["advBy","Paid by"],["advMode","Mode"],["date","Date",v=>fd(v)],["note","Remarks"]];
+const FSM=[["item","Subject"],["amt","Cost",v=>inr(v)],["date","Date",v=>fd(v)],["pb","Paid by"],["mode","Mode"],["note","Remarks"]];
+const stamp=(old,u)=>{const n=isoNow();return{by:old?old.by:u.name,byId:old?old.byId:u.id,at:old?old.at:n,upd:n,updBy:u.name,updById:u.id}};
+const edited=x=>x.upd&&x.at&&Date.parse(x.upd)-Date.parse(x.at)>2000;
+const trail=(x,u,who)=>{if(!u.admin||!x||!x.at)return"";let t="Added"+(who?" by "+esc(who):"")+" \u00b7 "+esc(fmt(x.at));if(edited(x))t+=" | Edited"+(x.updBy?" by "+esc(x.updBy):"")+" \u00b7 "+esc(fmt(x.upd));return`<div class="trail">\ud83d\udd58 ${t}</div>`};
+/* charts */
+const donut=(rows,tot,lab)=>{const r=15.915;let off=25;return`<svg viewBox="0 0 42 42" class="dn" role="img" aria-label="${esc(lab)} by category"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#f6ebdc" stroke-width="6"/>`+rows.filter(x=>x.v>0).map(x=>{const p=x.v/tot*100,c=`<circle cx="21" cy="21" r="${r}" fill="none" stroke="${x.c}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"><title>${esc(x.k)}: ${inr(x.v)} (${p.toFixed(1)}%)</title></circle>`;off-=p;return c}).join("")+`<text x="21" y="20.6" text-anchor="middle" font-size="3.2" font-weight="700" fill="#2a1810">${inr(tot)}</text><text x="21" y="25" text-anchor="middle" font-size="2.4" fill="#8a6f5f">${esc(lab)}</text></svg>`};
+const chartCard=(title,rows,lab,pm)=>{rows=rows.sort((a,b)=>b.v-a.v).map((x,i)=>({...x,c:PAL[i%PAL.length]}));const tot=sum(rows.map(x=>x.v));
+  if(!rows.length)return`<div class="card"><h2>${title}</h2><div class="empty">Nothing yet.</div></div>`;
+  return`<div class="card"><h2>${title}</h2>${tot>0?`<div class="dnw">${donut(rows,tot,lab)}</div>`:""}${rows.map(x=>{const pc=tot>0?x.v/tot*100:0,w=pm?(x.v>0?Math.min(100,x.p/x.v*100):0):pc;return`<div class="lg"><i style="background:${x.c}"></i><span class="ln">${esc(x.k)}<em>${pc.toFixed(1)}%</em></span><b>${inr(x.v)}</b><div class="lb"><u style="width:${w}%;background:${x.c}"></u></div>${pm?`<small>${inr(x.p)} paid of ${inr(x.v)}</small>`:""}</div>`}).join("")}</div>`};
+/* overview search across revenue + expenditure */
+function ovFind(u,q){
+  const R=[];
+  if(cRev(u))Object.values(D.rev).forEach(x=>{const cn=(rcats()[x.cat]||{}).name||"";if(mt(q,x.name,cn,x.col,x.by,x.note,x.mode,x.amt,inr(x.amt),x.date,fd(x.date)))R.push({t:"Revenue",go:"Revenue",title:x.name,sub:cn+" | "+fd(x.date)+" | collected by "+(x.col||x.by||"-")+(x.note?" | "+x.note:""),amt:x.amt,d:dKey(x)})});
+  Object.values(D.exp).forEach(x=>{const cn=(ecats()[normC(x.cat)]||{}).name||"",due=(+x.cost||0)-paid(x);if(mt(q,x.dealer,cn,x.note,x.advBy,x.cost,inr(x.cost),x.date,fd(x.date)))R.push({t:"Expense",go:"Expenditure",title:x.dealer,sub:cn+" | "+fd(x.date)+" | "+(due>0?"due "+inr(due):"paid")+(x.note?" | "+x.note:""),amt:x.cost,d:dKey(x)})});
+  Object.values(D.sm).forEach(x=>{if(mt(q,x.item,x.note,x.pb,x.mode,x.amt,inr(x.amt),x.date,fd(x.date),"others"))R.push({t:"Expense",go:"Expenditure",title:x.item,sub:"Others | "+fd(x.date)+" | paid by "+(x.pb||"-")+(x.note?" | "+x.note:""),amt:x.amt,d:dKey(x)})});
+  R.sort((a,b)=>b.d.localeCompare(a.d));
+  if(!R.length)return nomatch(q);
+  return`<p class="s">${R.length} ${R.length===1?"result":"results"} for \u201c${esc(q)}\u201d${R.length>50?" (showing 50)":""}</p>`+R.slice(0,50).map(r=>`<div class="pc"><div class="pi"><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></div><span class="chip${r.t==="Revenue"?"":" m"}">${r.t}</span><b>${inr(r.amt)}</b><div class="acts"><button class="g sm" data-go="${r.go}">Open in ${r.go}</button></div></div>`).join("")}
+/* activity log tab (admin) */
+function drawLog(){
+  const q=Q.log,AL={add:"Added",edit:"Edited",delete:"Deleted"},
+  L=Object.entries(LG).map(([id,v])=>({id,...v})).sort((a,b)=>(b.at||"").localeCompare(a.at||"")).filter(x=>(lf==="all"||x.act===lf)&&(!q||mt(q,x.by,x.byId,x.kind,x.desc,AL[x.act],x.at?fmt(x.at):""))),sh=L.slice(0,300);
+  $("llist").innerHTML=sh.length?sh.map(x=>`<div class="pc lgrow"><span class="st ${x.act==="add"?"u":x.act==="delete"?"off":"ed"}">${esc(AL[x.act]||x.act||"")}</span><div class="pi"><b>${esc(x.kind||"")}</b><small>${esc(x.desc||"")}</small></div><div class="trail">\ud83d\udc64 ${esc(x.by||"?")}${x.byId?" ("+esc(x.byId)+")":""}${x.at?" \u00b7 "+esc(fmt(x.at)):""}</div></div>`).join("")+(L.length>sh.length?`<div class="empty">Showing the latest ${sh.length} of ${L.length}. Use search to narrow down.</div>`:""):(q||lf!=="all"?nomatch(q||AL[lf]):'<div class="empty">No activity recorded yet. Every add, edit and delete from now on will show here.</div>')}
+function clrSel(){Q.sp=Q.pay="";$("qSp").value=$("qPay").value="";fillCats()}
+function unsubD(){if(unD){unD();unD=null}if(unP){unP();unP=null}if(unL){unL();unL=null}}
+function sub(){unsubD();NP=0;const u0=sess();if(u0&&u0.admin)unL=onValue(ref(db,LOGP),x=>{LG=x.val()||{};if(cur==="Log")drawLog()},()=>{});if(u0&&cRev(u0))unP=onValue(ref(db,"passes"),x=>{const v=x.val();NP=v?Object.keys(v).length:0;draw()},()=>{});unD=onValue(ref(db,P),x=>{const v=x.val()||{},c=v.cats||{};D={rev:v.rev||{},exp:v.exp||{},cr:c.rev||{},ce:c.exp||{},set:v.set||{},sp:v.sponsors||{},sm:v.small||{}};draw()},()=>{})}
 /* login + session */
 let fails=0,lockT=0,permSub=null;
 async function login(){
@@ -320,7 +371,7 @@ async function login(){
 }
 function paint(u){
   $("perm").textContent=u.admin?"Admin":LV[lvl(u)];
-  const l=lvl(u),t=[l&&["Overview","📊","Overview"],cRev(u)&&["Revenue","💰","Revenue"],l&&["Expenditure","🧾","Expenses"],cEd(u)&&["Entry","✏️","Entry"],u.admin&&["Access","👥","Access"],["Profile","👤","Profile"]].filter(Boolean);
+  const l=lvl(u),t=[l&&["Overview","📊","Overview"],cRev(u)&&["Revenue","💰","Revenue"],l&&["Expenditure","🧾","Expenses"],cEd(u)&&["Entry","✏️","Entry"],u.admin&&["Access","👥","Access"],u.admin&&["Log","📜","Log"],["Profile","👤","Profile"]].filter(Boolean);
   $("tabs").innerHTML=t.map(x=>`<button data-t="${x[0]}"><i>${x[1]}</i><span>${x[2]}</span></button>`).join("");return t}
 function show(){
   if(permSub){permSub();permSub=null}unsubD();
@@ -335,12 +386,12 @@ function show(){
 }
 function tab(t){
   const u=sess();if(!u)return;const l=lvl(u);
-  const ok={Overview:l,Revenue:cRev(u),Expenditure:l,Entry:cEd(u),Access:u.admin,Profile:1};if(!ok[t])t="Profile";cur=t;
-  ["Overview","Revenue","Expenditure","Entry","Access","Profile"].forEach(n=>$("v"+n).classList.toggle("hide",n!==t));
+  const ok={Overview:l,Revenue:cRev(u),Expenditure:l,Entry:cEd(u),Access:u.admin,Log:u.admin,Profile:1};if(!ok[t])t="Profile";cur=t;
+  ["Overview","Revenue","Expenditure","Entry","Access","Log","Profile"].forEach(n=>$("v"+n).classList.toggle("hide",n!==t));
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   $("sAddBox").classList.toggle("hide",!cCat(u));$("rcBox").classList.toggle("hide",!cCat(u));$("xcBox").classList.toggle("hide",!cCat(u));$("tpEdit").classList.toggle("hide",!u.admin);
   $("noacc").classList.toggle("hide",!!l);
-  if(t==="Entry")esub(es);if(t==="Access")renderUsers();if(t==="Profile")loadProfile();
+  if(t==="Entry")esub(es);if(t==="Access")renderUsers();if(t==="Log")drawLog();if(t==="Profile")loadProfile();
   ["xAdvBy","sBy","oBy","pBy","smBy"].forEach(i=>{if(!$(i).value)$(i).value=u.name});["xDate","sDate","oDate","pDate","smDate"].forEach(i=>{if(!$(i).value)$(i).value=today()});
   fillCats();draw();
 }
@@ -348,10 +399,10 @@ function fillCats(){
   const u=sess();if(!u)return;
   const f=(id,o)=>{const e=$(id),v=e.value;e.innerHTML=Object.entries(o).map(([k,c])=>`<option value="${esc(k)}">${esc(c.name)}</option>`).join("");if(v&&o[v])e.value=v};
   f("oCat",otherCats());f("xCat",{"":{name:"Select category"},...ecats()});catSwitch();
-  f("sSel",Object.fromEntries(Object.entries(D.sp).sort((a,b)=>a[1].name.localeCompare(b[1].name))));
-  f("pSel",Object.fromEntries(Object.entries(D.exp).filter(([k,x])=>(+x.cost||0)-paid(x)>0).map(([k,x])=>[k,{name:x.dealer+" ("+((ecats()[normC(x.cat)]||{}).name||"?")+") - due "+inr((+x.cost||0)-paid(x))}])));
+  f("sSel",Object.fromEntries(Object.entries(D.sp).sort((a,b)=>a[1].name.localeCompare(b[1].name)).filter(([k,s])=>!Q.sp||mt(Q.sp,s.name))));
+  f("pSel",Object.fromEntries(Object.entries(D.exp).filter(([k,x])=>(+x.cost||0)-paid(x)>0).map(([k,x])=>[k,{name:x.dealer+" ("+((ecats()[normC(x.cat)]||{}).name||"?")+") - due "+inr((+x.cost||0)-paid(x))}]).filter(([k,o])=>!Q.pay||mt(Q.pay,o.name))));
   const ch=(o,p,keep)=>Object.entries(o).map(([k,c])=>`<span class="chip">${esc(c.name)}${keep.includes(k)?"":` <b data-dc="${p}:${esc(k)}">×</b>`}</span>`).join(" ");
-  $("rcl").innerHTML=ch(rcats(),"r",["sponsors","other"]);$("xcl").innerHTML=ch(ecats(),"x",["others"]);
+  $("rcl").innerHTML=ch(rcats(),"r",["sponsors","other"]);$("xcl").innerHTML=ch(ecats(),"x",["others"]);[["sSel","sp"],["pSel","pay"]].forEach(([i,k])=>{if(Q[k]&&!$(i).options.length)$(i).innerHTML='<option value="">No match</option>'});
 }
 function draw(){
   const u=sess();if(!u)return;
@@ -363,13 +414,16 @@ function draw(){
 function fillCatsLite(){const a=document.activeElement;if(a&&(a.id==="rCat"||a.id==="xCat"))return;fillCats()}
 /* overview */
 function drawOv(u){
+  if(Q.ov){$("ovw").innerHTML=ovFind(u,Q.ov);return}
   const E=[...Object.values(D.exp).map(x=>({...x,cat:normC(x.cat)})),...Object.values(D.sm).map(s=>({cat:"others",cost:s.amt,adv:s.amt}))],bud=sum(E.map(x=>+x.cost||0)),pd=sum(E.map(paid)),due=bud-pd,full=cRev(u),rv=sum(Object.values(D.rev).map(x=>+x.amt||0))+tkRev(),pos=rv-bud,hand=rv-pd;
   const st=(k,v)=>`<div class="stat"><small>${k}</small><b>${inr(v)}</b></div>`;
   let h=full?`<div class="pos ${pos>=0?"p":"l"}"><small>${pos>=0?"PROFIT":"LOSS"}</small><b>${inr(Math.abs(pos))}</b><div>Total revenue minus total budget, after all expenditure and dues are cleared</div></div>`:"";
   h+=`<div class="sg">${full?`<div class="stat" style="grid-column:1/-1"><small>In hand (money we have now)</small><b>${hand<0?"-":""}${inr(Math.abs(hand))}</b><div class="s" style="margin-top:4px">Revenue received minus expenditure paid so far</div></div>`:""}${st("Total budget",bud)}${full?st("Total revenue",rv):""}${st("Total expenditure",pd)}${st("Payable (dues)",due)}</div>`;
-  const grp=(items,names,get)=>{const m={};items.forEach(x=>{const k=x.cat;(m[k]=m[k]||[]).push(x)});return Object.entries(m).map(([k,a])=>`<div class="kv"><span>${esc((names[k]||{name:"(removed)"}).name)}</span><b>${get(a)}</b></div>`).join("")||'<div class="empty">Nothing yet.</div>'};
-  h+=`<div class="card"><h2>Expenditure by category</h2>${grp(E,ecats(),a=>inr(sum(a.map(paid)))+" paid of "+inr(sum(a.map(x=>+x.cost||0))))}</div>`;
-  if(full)h+=`<div class="card"><h2>Revenue by category</h2><div class="kv"><span>Tickets (auto: ${NP} x ${inr(+D.set.tp||0)})</span><b>${inr(tkRev())}</b></div>${grp(Object.values(D.rev),rcats(),a=>inr(sum(a.map(x=>+x.amt||0)))).replace('<div class="empty">Nothing yet.</div>',"")}</div>`;
+  const grp=(items,names,vf,pf)=>{const m={};items.forEach(x=>{(m[x.cat]=m[x.cat]||[]).push(x)});return Object.entries(m).map(([k,a])=>({k:(names[k]||{name:"(removed)"}).name,v:sum(a.map(vf)),p:sum(a.map(pf))}))};
+  const bars=[full&&["Revenue",rv,"#1f9d55"],["Budget",bud,"#F7931E"],["Paid",pd,"#B5179E"],["Payable",due,"#E8453C"]].filter(Boolean),mx=Math.max(1,...bars.map(x=>x[1]));
+  h+=`<div class="card"><h2>${full?"Revenue vs expenditure":"Expenditure at a glance"}</h2>${bars.map(([k,v,c])=>`<div class="hb"><span>${k}</span><div class="lb"><u style="width:${Math.max(0,v)/mx*100}%;background:${c}"></u></div><b>${inr(v)}</b></div>`).join("")}</div>`;
+  h+=chartCard("Expenditure by category",grp(E,ecats(),x=>+x.cost||0,x=>paid(x)),"Budget",true);
+  if(full){const rr=grp(Object.values(D.rev),rcats(),x=>+x.amt||0,x=>+x.amt||0);rr.push({k:"Tickets (auto: "+NP+" x "+inr(+D.set.tp||0)+")",v:tkRev(),p:tkRev()});h+=chartCard("Revenue by category",rr,"Revenue",false)}
   $("ovw").innerHTML=h;
 }
 /* revenue */
@@ -387,14 +441,15 @@ function drawRev(u){
   const meta=x=>`${fd(x.date)} | collected by ${esc(x.col||x.by||"-")} | ${esc(x.mode||"")}${x.note?" | "+esc(x.note):""}`;
   const ids=new Set([...Object.keys(D.sp),...SP.map(x=>x.spId||"")]);
   const bl=[...ids].map(id=>{const c=SP.filter(x=>(x.spId||"")===id);return{id,c,nm:(D.sp[id]||{}).name||(c[0]||{}).name||"(removed sponsor)",t:sum(c.map(x=>+x.amt||0))}}).sort((a,b)=>a.nm.localeCompare(b.nm));
-  $("rlist").innerHTML=`<h2 class="sec">Sponsors <span class="chip">${bl.length}</span></h2>`+(bl.length?bl.map(b=>`<div class="card"><div class="ph"><div class="nm">${esc(b.nm)}</div><span class="chip m">Total ${inr(b.t)}</span></div>${b.c.map(x=>`<div class="pc"><div class="pi"><b>${inr(x.amt)}</b><small>${meta(x)}</small></div>${act(x)}</div>`).join("")||'<div class="empty">No amount yet.</div>'}${u.admin&&D.sp[b.id]&&!b.c.length?`<div class="acts"><button class="d sm" data-sd="${esc(b.id)}">Delete sponsor</button></div>`:""}</div>`).join(""):'<div class="empty">No sponsors yet.</div>')
-   +`<h2 class="sec">Other revenue <span class="chip">${OT.length}</span></h2>`+(OT.length?OT.map(x=>`<div class="pc"><div class="pi"><b>${esc(x.name)}</b><small>${esc((rcats()[x.cat]||{name:"?"}).name)} | ${meta(x)}</small></div><b>${inr(x.amt)}</b>${act(x)}</div>`).join(""):'<div class="empty">Nothing here yet.</div>');
+  const q=Q.rev,hit=x=>mt(q,x.name,x.col,x.by,x.note,x.mode,x.amt,inr(x.amt),x.date,fd(x.date),(rcats()[x.cat]||{}).name),bl2=q?bl.filter(b=>mt(q,b.nm)||b.c.some(hit)).map(b=>mt(q,b.nm)?b:{...b,c:b.c.filter(hit)}):bl,OT2=q?OT.filter(hit):OT;
+  $("rlist").innerHTML=`<h2 class="sec">Sponsors <span class="chip">${bl2.length}</span></h2>`+(bl2.length?bl2.map(b=>`<div class="card"><div class="ph"><div class="nm">${esc(b.nm)}</div><span class="chip m">Total ${inr(b.t)}</span></div>${trail(D.sp[b.id]||{},u,(D.sp[b.id]||{}).by)}${b.c.map(x=>`<div class="pc"><div class="pi"><b>${inr(x.amt)}</b><small>${meta(x)}</small></div>${trail(x,u,x.by)}${act(x)}</div>`).join("")||'<div class="empty">No amount yet.</div>'}${u.admin&&D.sp[b.id]&&!b.c.length?`<div class="acts"><button class="d sm" data-sd="${esc(b.id)}">Delete sponsor</button></div>`:""}</div>`).join(""):(q?nomatch(q):'<div class="empty">No sponsors yet.</div>'))
+   +`<h2 class="sec">Other revenue <span class="chip">${OT2.length}</span></h2>`+(OT2.length?OT2.map(x=>`<div class="pc"><div class="pi"><b>${esc(x.name)}</b><small>${esc((rcats()[x.cat]||{name:"?"}).name)} | ${meta(x)}</small></div><b>${inr(x.amt)}</b>${trail(x,u,x.by)}${act(x)}</div>`).join(""):(q?nomatch(q):'<div class="empty">Nothing here yet.</div>'));
 }
 async function addSponsor(){
   const u=sess(),m=$("sMsg");m.className="msg er";if(!u||!cCat(u))return;const n=$("sName").value.trim();
   if(n.length<2){m.textContent="Enter the sponsor name.";return}
   if(Object.values(D.sp).some(s=>s.name.toLowerCase()===n.toLowerCase())){m.textContent="This sponsor already exists.";return}
-  try{await store.put(P+"/sponsors",nid(),{name:n,by:u.name,at:isoNow()});$("sName").value="";m.className="msg ok";m.textContent="Sponsor added. Now add an amount below."}catch(e){m.textContent=why(e)}
+  try{await store.put(P+"/sponsors",nid(),{name:n,by:u.name,at:isoNow()});logAct("add","Sponsor",n);$("sName").value="";m.className="msg ok";m.textContent="Sponsor added. Now add an amount below."}catch(e){m.textContent=why(e)}
 }
 async function saveSA(){
   const u=sess(),m=$("saMsg");m.className="msg er";if(!u||!cEd(u))return;
@@ -403,8 +458,8 @@ async function saveSA(){
   if(!(amt>0)){m.textContent="Enter a valid amount.";return}
   if(!date){m.textContent="Choose the date.";return}
   if(col.length<2){m.textContent="Enter who collected the money.";return}
-  const id=edS||nid(),rec={cat:"sponsors",spId:sp,name:D.sp[sp].name,amt,date,col,mode:$("saMode").value,note:$("saNote").value.trim(),by:old?old.by:u.name,byId:old?old.byId:u.id,at:old?old.at:isoNow(),upd:isoNow()};
-  try{await store.put(P+"/rev",id,rec);m.className="msg ok";m.textContent="Saved. The sponsor total is updated.";endSA()}catch(e){m.textContent=why(e)}
+  const id=edS||nid(),rec={cat:"sponsors",spId:sp,name:D.sp[sp].name,amt,date,col,mode:$("saMode").value,note:$("saNote").value.trim(),...stamp(old,u)};
+  try{await store.put(P+"/rev",id,rec);logAct(old?"edit":"add","Sponsor amount",lg(old,rec,FSA,rec.name+" · "+inr(rec.amt)));m.className="msg ok";m.textContent="Saved. The sponsor total is updated.";endSA()}catch(e){m.textContent=why(e)}
 }
 function endSA(){edS=null;$("sAmt").value="";$("saNote").value="";$("sDate").value=today();$("sBy").value=(sess()||{}).name||"";$("saTitle").textContent="Add sponsor amount";$("saCancel").classList.add("hide")}
 async function saveRev(){
@@ -415,29 +470,30 @@ async function saveRev(){
   if(!(amt>0)){m.textContent="Enter a valid amount.";return}
   if(!date){m.textContent="Choose the date.";return}
   if(col.length<2){m.textContent="Enter who collected the money.";return}
-  const id=edR||nid(),rec={cat,name,amt,date,col,mode:$("oMode").value,note:$("oNote").value.trim(),by:old?old.by:u.name,byId:old?old.byId:u.id,at:old?old.at:isoNow(),upd:isoNow()};
-  try{await store.put(P+"/rev",id,rec);m.className="msg ok";m.textContent="Saved.";endRev()}catch(e){m.textContent=why(e)}
+  const id=edR||nid(),rec={cat,name,amt,date,col,mode:$("oMode").value,note:$("oNote").value.trim(),...stamp(old,u)};
+  try{await store.put(P+"/rev",id,rec);logAct(old?"edit":"add","Other revenue",lg(old,rec,FRV,rec.name+" · "+inr(rec.amt)));m.className="msg ok";m.textContent="Saved.";endRev()}catch(e){m.textContent=why(e)}
 }
 function endRev(){edR=null;["oName","oAmt","oNote"].forEach(i=>$(i).value="");$("oDate").value=today();$("oBy").value=(sess()||{}).name||"";$("oTitle").textContent="Add other revenue";$("oCancel").classList.add("hide")}
 function esub(e){es=e;$("eRev").classList.toggle("hide",e!=="rev");$("eExp").classList.toggle("hide",e!=="exp");document.querySelectorAll("#efl .fc").forEach(b=>b.classList.toggle("on",b.dataset.e===e))}
 function editRev(id){
-  const x=D.rev[id];if(!x)return;tab("Entry");esub("rev");
+  const x=D.rev[id];if(!x)return;tab("Entry");esub("rev");clrSel();
   if(x.cat==="sponsors"){edS=id;$("sSel").value=x.spId||"";$("sAmt").value=x.amt;$("sDate").value=x.date||today();$("sBy").value=x.col||x.by||"";$("saMode").value=x.mode||"Online";$("saNote").value=x.note||"";$("saTitle").textContent="Edit sponsor amount";$("saCancel").classList.remove("hide");$("saBox").scrollIntoView({behavior:"smooth"})}
   else{edR=id;$("oCat").value=x.cat;$("oName").value=x.name;$("oAmt").value=x.amt;$("oDate").value=x.date||today();$("oBy").value=x.col||x.by||"";$("oMode").value=x.mode||"Online";$("oNote").value=x.note||"";$("oTitle").textContent="Edit other revenue";$("oCancel").classList.remove("hide");$("oBox").scrollIntoView({behavior:"smooth"})}
 }
 /* expenditure */
 function drawExp(u){
-  const E=Object.entries(D.exp).map(([id,v])=>({id,...v})).sort((a,b)=>dKey(b).localeCompare(dKey(a))),L=E.filter(x=>xf==="all"||(xf==="paid")===(+x.cost-paid(x)<=0));
+  const E=Object.entries(D.exp).map(([id,v])=>({id,...v})).sort((a,b)=>dKey(b).localeCompare(dKey(a))),q=Q.exp,xhit=x=>mt(q,(ecats()[normC(x.cat)]||{}).name,x.dealer,x.note,x.advBy,x.cost,inr(x.cost),x.date,fd(x.date),Object.values(x.pays||{}).map(p=>[p.by,p.note,p.amt,p.mode].join(" ")).join(" ")),L=E.filter(x=>(xf==="all"||(xf==="paid")===(+x.cost-paid(x)<=0))&&(!q||xhit(x)));
   const card=x=>{const pd=paid(x),due=(+x.cost||0)-pd,ok=due<=0,ps=Object.values(x.pays||{}).sort((p,q)=>(p.date||p.at).localeCompare(q.date||q.at));
     return `<div class="pc"><div class="pi"><b>${esc((ecats()[normC(x.cat)]||{name:"(removed)"}).name)}</b><small>Dealer: ${esc(x.dealer)} | ${fd(x.date)}${x.note?" | "+esc(x.note):""}</small></div><span class="st ${ok?"u":"off"}">${ok?"Paid":"Unpaid"}</span>
     <div class="dg" style="flex-basis:100%"><div class="kv"><span>Cost</span><b>${inr(x.cost)}</b></div><div class="kv"><span>${x.fullPaid?"Paid in full":"Advance"}</span><b>${inr(x.adv||0)}${x.adv?" by "+esc(x.advBy||"")+" ("+esc(x.advMode||"")+")":""}</b></div><div class="kv"><span>Paid so far</span><b>${inr(pd)}</b></div><div class="kv"><span>Payable</span><b>${inr(due)}</b></div></div>
-    ${ps.map(p=>`<div class="pl">${inr(p.amt)} | ${fd(p.date)} | ${esc(p.by)} | ${esc(p.mode)}${p.note?" | "+esc(p.note):""}</div>`).join("")}
+    ${ps.map(p=>`<div class="pl">${inr(p.amt)} | ${fd(p.date)} | ${esc(p.by)} | ${esc(p.mode)}${p.note?" | "+esc(p.note):""}</div>${trail(p,u,p.rb)}`).join("")}
+    ${trail(x,u,x.by)}
     ${cEd(u)||u.admin?`<div class="acts">${cEd(u)&&due>0?`<button class="g sm" data-pay="${esc(x.id)}">Add payment</button>`:""}${cEd(u)?`<button class="g sm" data-xe="${esc(x.id)}">Edit</button>`:""}${u.admin?`<button class="d sm" data-xd="${esc(x.id)}">Delete</button>`:""}</div>`:""}</div>`};
-  const item=x=>`<div class="pc"><div class="pi"><b>${esc(x.item)}</b><small>${fd(x.date)} | paid by ${esc(x.pb||"-")} | ${esc(x.mode||"")}${x.note?" | "+esc(x.note):""}</small></div><b>${inr(x.amt)}</b>${cEd(u)||u.admin?`<div class="acts">${cEd(u)?`<button class="g sm" data-me="${esc(x.id)}">Edit</button>`:""}${u.admin?`<button class="d sm" data-md="${esc(x.id)}">Delete</button>`:""}</div>`:""}</div>`;
-  const sm=xf==="unpaid"?[]:Object.entries(D.sm).map(([id,v])=>({id,...v})).sort((a,b)=>dKey(b).localeCompare(dKey(a)));
+  const item=x=>`<div class="pc"><div class="pi"><b>${esc(x.item)}</b><small>${fd(x.date)} | paid by ${esc(x.pb||"-")} | ${esc(x.mode||"")}${x.note?" | "+esc(x.note):""}</small></div><b>${inr(x.amt)}</b>${trail(x,u,x.by)}${cEd(u)||u.admin?`<div class="acts">${cEd(u)?`<button class="g sm" data-me="${esc(x.id)}">Edit</button>`:""}${u.admin?`<button class="d sm" data-md="${esc(x.id)}">Delete</button>`:""}</div>`:""}</div>`;
+  const sm=xf==="unpaid"?[]:Object.entries(D.sm).map(([id,v])=>({id,...v})).sort((a,b)=>dKey(b).localeCompare(dKey(a))).filter(x=>!q||mt(q,x.item,x.note,x.pb,x.mode,x.amt,inr(x.amt),fd(x.date),x.date,"others"));
   const ox=L.filter(x=>isOth(x.cat)),n=sm.length+ox.length,tot=sum(sm.map(x=>+x.amt||0))+sum(ox.map(x=>+x.cost||0)),odue=sum(ox.map(x=>(+x.cost||0)-paid(x)));
-  const oth=n?`<div class="card"><details data-c="others"${sOpen.has("others")?" open":""}><summary><b>Others</b><span class="chip">${n} ${n===1?"item":"items"}</span><span class="chip m">${inr(tot)}</span><span class="st ${odue>0?"off":"u"}">${odue>0?"Due "+inr(odue):"Paid"}</span></summary>${sm.map(item).join("")}${ox.map(card).join("")}</details></div>`:"";
-  $("xlist").innerHTML=(oth+L.filter(x=>!isOth(x.cat)).map(card).join(""))||'<div class="empty">No expenditure here.</div>';
+  const oth=n?`<div class="card"><details data-c="others"${sOpen.has("others")||q?" open":""}><summary><b>Others</b><span class="chip">${n} ${n===1?"item":"items"}</span><span class="chip m">${inr(tot)}</span><span class="st ${odue>0?"off":"u"}">${odue>0?"Due "+inr(odue):"Paid"}</span></summary>${sm.map(item).join("")}${ox.map(card).join("")}</details></div>`:"";
+  $("xlist").innerHTML=(oth+L.filter(x=>!isOth(x.cat)).map(card).join(""))||(q?nomatch(q):'<div class="empty">No expenditure here.</div>');
 }
 async function saveExp(){
   const u=sess(),m=$("xMsg");m.className="msg er";if(!u||!cEd(u))return;
@@ -448,9 +504,9 @@ async function saveExp(){
   if(!date){m.textContent="Choose the date.";return}
   if(!(adv>=0)||adv>cost){m.textContent="Advance must be between 0 and the cost.";return}
   const advBy=$("xAdvBy").value.trim();if(adv>0&&advBy.length<2){m.textContent=full?"Enter who paid.":"Enter who paid the advance.";return}
-  const id=edX||nid(),rec={cat,dealer,cost,adv,advBy:adv>0?advBy:"",advMode:adv>0?$("xAdvMode").value:"",fullPaid:full,date,note:$("xNote").value.trim(),by:old?old.by:u.name,byId:old?old.byId:u.id,at:old?old.at:isoNow(),upd:isoNow()};
+  const id=edX||nid(),rec={cat,dealer,cost,adv,advBy:adv>0?advBy:"",advMode:adv>0?$("xAdvMode").value:"",fullPaid:full,date,note:$("xNote").value.trim(),...stamp(old,u)};
   if(old&&old.pays)rec.pays=old.pays;if(paid(rec)>cost){m.textContent="Cost cannot be less than the amount already paid ("+inr(paid(rec))+").";return}
-  try{await store.put(P+"/exp",id,rec);m.className="msg ok";m.textContent="Saved.";endExp()}catch(e){m.textContent=why(e)}
+  try{await store.put(P+"/exp",id,rec);logAct(old?"edit":"add","Expenditure",lg(old,rec,FEX,rec.dealer+" ("+((ecats()[normC(cat)]||{}).name||"?")+") · "+inr(rec.cost)));m.className="msg ok";m.textContent="Saved.";endExp()}catch(e){m.textContent=why(e)}
 }
 function fullUI(){const f=$("xFull").checked;$("xAdvW").classList.toggle("hide",f);$("xAdvByL").textContent=f?"PAID BY":"ADVANCE PAID BY";$("xAdvModeL").textContent=f?"PAYMENT MODE":"ADVANCE PAYMENT MODE"}
 function endExp(){edX=null;$("xFull").checked=false;fullUI();["xDealer","xCost","xAdv","xNote"].forEach(i=>$(i).value="");$("xDate").value=today();$("xAdvBy").value=(sess()||{}).name||"";$("xTitle").textContent="Add expenditure";$("xCancel").classList.add("hide");catSwitch()}
@@ -462,8 +518,8 @@ async function saveSm(){
   if(!(amt>0)){m.textContent="Enter a valid cost.";return}
   if(!date){m.textContent="Choose the date.";return}
   if(pb.length<2){m.textContent="Enter who paid.";return}
-  const id=edM||nid(),rec={cat,item,amt,date,pb,mode:$("smMode").value,note:$("smNote").value.trim(),by:old?old.by:u.name,byId:old?old.byId:u.id,at:old?old.at:isoNow(),upd:isoNow()};
-  try{await store.put(P+"/small",id,rec);m.className="msg ok";m.textContent="Saved.";endSm()}catch(e){m.textContent=why(e)}
+  const id=edM||nid(),rec={cat,item,amt,date,pb,mode:$("smMode").value,note:$("smNote").value.trim(),...stamp(old,u)};
+  try{await store.put(P+"/small",id,rec);logAct(old?"edit":"add","Others item",lg(old,rec,FSM,rec.item+" · "+inr(rec.amt)));m.className="msg ok";m.textContent="Saved.";endSm()}catch(e){m.textContent=why(e)}
 }
 function endSm(){edM=null;["smItem","smAmt","smNote"].forEach(i=>$(i).value="");$("smDate").value=today();$("smBy").value=(sess()||{}).name||"";$("xTitle").textContent="Add expenditure";$("smCancel").classList.add("hide");$("xCat").disabled=false;catSwitch()}
 function editSm(id){const x=D.sm[id];if(!x)return;tab("Entry");esub("exp");if(edX)endExp();edM=id;$("xCat").value="others";$("xCat").disabled=true;catSwitch();$("smItem").value=x.item;$("smAmt").value=x.amt;$("smDate").value=x.date||today();$("smBy").value=x.pb||"";$("smMode").value=x.mode||"Online";$("smNote").value=x.note||"";$("xTitle").textContent="Edit item in Others";$("smCancel").classList.remove("hide");$("xBox").scrollIntoView({behavior:"smooth"})}
@@ -474,25 +530,27 @@ async function savePay(){
   if(!(amt>0)||amt>due){m.textContent="Amount must be between 0 and "+due+".";return}
   if(!date){m.textContent="Choose the date.";return}
   if(by.length<2){m.textContent="Enter who paid.";return}
-  try{await store.upd(P+"/exp/"+id+"/pays",nid(),{amt,by,date,mode:$("pMode").value,note:$("pNote").value.trim(),at:isoNow(),byId:u.id});m.className="msg ok";m.textContent="Payment saved.";$("pAmt").value="";$("pNote").value="";$("pDate").value=today()}catch(e){m.textContent=why(e)}
+  try{await store.upd(P+"/exp/"+id+"/pays",nid(),{amt,by,date,mode:$("pMode").value,note:$("pNote").value.trim(),at:isoNow(),byId:u.id,rb:u.name});logAct("add","Payment",x.dealer+" · "+inr(amt)+" paid by "+by);m.className="msg ok";m.textContent="Payment saved.";$("pAmt").value="";$("pNote").value="";$("pDate").value=today()}catch(e){m.textContent=why(e)}
 }
 async function addCat(k,inp,msg){
   const u=sess(),m=$(msg);m.className="msg er";if(!u||!cCat(u))return;const n=$(inp).value.trim();
   if(n.length<2){m.textContent="Enter a category name.";return}
   if(Object.values(k==="r"?rcats():ecats()).some(c=>c.name.toLowerCase()===n.toLowerCase())||(k!=="r"&&/^others?$/i.test(n))){m.textContent="That category already exists.";return}
-  try{await store.put(P+"/cats/"+(k==="r"?"rev":"exp"),nid(),{name:n});$(inp).value="";m.textContent=""}catch(e){m.textContent=why(e)}
+  try{await store.put(P+"/cats/"+(k==="r"?"rev":"exp"),nid(),{name:n});logAct("add","Category",(k==="r"?"Revenue":"Expenditure")+" category: "+n);$(inp).value="";m.textContent=""}catch(e){m.textContent=why(e)}
 }
 async function delCat(k,id){
   const u=sess();if(!u||!cCat(u))return;const used=Object.values(k==="r"?D.rev:{...D.exp,...D.sm}).some(x=>x.cat===id);
   if(used){alert("This category is used by existing entries, so it cannot be deleted.");return}
-  if(confirm("Delete this category?"))try{await store.del(P+"/cats/"+(k==="r"?"rev":"exp"),id)}catch(e){alert(why(e))}
+  if(confirm("Delete this category?"))try{const nm=((k==="r"?rcats():ecats())[id]||{}).name||id;await store.del(P+"/cats/"+(k==="r"?"rev":"exp"),id);logAct("delete","Category",(k==="r"?"Revenue":"Expenditure")+" category: "+nm)}catch(e){alert(why(e))}
 }
 /* access */
+function paintUsers(){
+  const b=$("ulist"),q=Q.acc,us=Object.values(ucache).filter(r=>!q||mt(q,r.name,r.id,r.phone,LV[r.acc||""],r.active?"active":"disabled"));
+  b.innerHTML=us.length?us.map(r=>`<div class="pc"><div class="av">${esc([...(r.name||"?")][0].toUpperCase())}</div><div class="pi"><b>${esc(r.name)}</b><small>ID ${esc(r.id)} | ${esc(r.phone||"no phone")}</small></div><span class="st ${r.active?"u":"off"}">${r.active?"Active":"Disabled"}</span>
+      <div class="acts"><select data-s="${esc(r.id)}" style="flex:1;height:38px;font-size:13px">${Object.entries(LV).map(([k,v])=>`<option value="${k}"${(r.acc||"")===k?" selected":""}>${v}</option>`).join("")}</select><button class="g sm" data-a="c" data-i="${esc(r.id)}">Copy details</button><button class="g sm" data-a="t" data-i="${esc(r.id)}">${r.active?"Disable":"Enable"}</button><button class="g sm" data-a="p" data-i="${esc(r.id)}">Reset pw</button></div></div>`).join(""):(q?nomatch(q):'<div class="empty">No users yet.</div>')}
 async function renderUsers(){
   const b=$("ulist");b.innerHTML='<div class="empty">Loading...</div>';
-  try{const us=await store.list("users");ucache={};us.forEach(r=>ucache[r.id]=r);
-    b.innerHTML=us.length?us.map(r=>`<div class="pc"><div class="av">${esc([...(r.name||"?")][0].toUpperCase())}</div><div class="pi"><b>${esc(r.name)}</b><small>ID ${esc(r.id)} | ${esc(r.phone||"no phone")}</small></div><span class="st ${r.active?"u":"off"}">${r.active?"Active":"Disabled"}</span>
-      <div class="acts"><select data-s="${esc(r.id)}" style="flex:1;height:38px;font-size:13px">${Object.entries(LV).map(([k,v])=>`<option value="${k}"${(r.acc||"")===k?" selected":""}>${v}</option>`).join("")}</select><button class="g sm" data-a="c" data-i="${esc(r.id)}">Copy details</button><button class="g sm" data-a="t" data-i="${esc(r.id)}">${r.active?"Disable":"Enable"}</button><button class="g sm" data-a="p" data-i="${esc(r.id)}">Reset pw</button></div></div>`).join(""):'<div class="empty">No users yet.</div>'}
+  try{const us=await store.list("users");ucache={};us.forEach(r=>ucache[r.id]=r);paintUsers()}
   catch(e){b.innerHTML='<div class="empty er">'+esc(why(e))+'</div>'}
 }
 async function addUser(){
@@ -505,7 +563,7 @@ async function addUser(){
     let id="";for(let i=0;i<8&&!id;i++){const c="BF"+String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);if(c!==ADMIN.id&&!us.some(x=>x.id===c))id=c}
     if(!id){m.textContent="Could not generate an ID. Try again.";return}
     const salt=rnd();await store.put("users",id,{name,phone:ph,issue:false,scan:false,viewAll:false,exp:false,acc,active:true,mustChange:true,salt,hash:await kdf(ph,salt),created:isoNow()});
-    lastCred=credText({name,id,phone:ph,mustChange:true,acc});m.className="msg ok";m.textContent="Login created.";
+    logAct("add","Login",name+" ("+id+") · access: "+LV[acc]);lastCred=credText({name,id,phone:ph,mustChange:true,acc});m.className="msg ok";m.textContent="Login created.";
     $("cred").innerHTML=`<b>Login for ${esc(name)}</b><div>Login ID: <code>${esc(id)}</code></div><div>Password: <code>${esc(ph)}</code></div><div class="s" style="margin:6px 0">They should change it after first login.</div><button class="g sm" id="copyCred">Copy details</button>`;
     $("cred").classList.remove("hide");$("nName").value="";$("nPh").value="";renderUsers();
   }catch(e){m.textContent="Could not save. "+why(e)}finally{$("addUser").disabled=false}
@@ -518,7 +576,7 @@ async function userAct(e){
   try{const r=await store.get("users",id);if(!r)return;
     if(a==="t")r.active=!r.active;
     if(a==="p"){if(!r.phone){alert("No phone number on record for this user.");return}if(!confirm("Reset the password to their phone number? This also resets it in the gate pass app."))return;r.salt=rnd();r.hash=await kdf(r.phone,r.salt);r.mustChange=true}
-    await store.put("users",id,r);renderUsers()}
+    await store.put("users",id,r);logAct("edit","Login",r.name+" ("+id+") · "+(a==="t"?(r.active?"enabled":"disabled"):"password reset"));renderUsers()}
   catch(err){alert("Update failed.")}
 }
 /* pdf export */
@@ -554,27 +612,30 @@ async function exportPdf(withRev){
 $("pdfAll").onclick=()=>exportPdf(true);$("pdfExp").onclick=()=>exportPdf(false);
 /* events */
 $("loginBtn").onclick=login;["uid","pw"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")login()}));
-$("logout").onclick=()=>{sess(null);show()};$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
+$("logout").onclick=()=>{sess(null);Object.keys(Q).forEach(k=>Q[k]="");document.querySelectorAll("input.sq").forEach(i=>i.value="");LG={};lf="all";show()};$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
 $("hAv").onclick=()=>tab("Profile");$("changePhoto").onclick=()=>$("photoUp").click();$("photoUp").onchange=e=>uploadPhoto(e.target.files[0]);$("saveProf").onclick=saveProfile;$("savePw").onclick=changePw;
 $("xFull").onchange=fullUI;$("efl").onclick=e=>{const b=e.target.closest("button[data-e]");if(b)esub(b.dataset.e)};$("sAddBtn").onclick=addSponsor;$("saSave").onclick=saveSA;$("saCancel").onclick=()=>{endSA();$("saMsg").textContent=""};$("oSave").onclick=saveRev;$("oCancel").onclick=()=>{endRev();$("oMsg").textContent=""};$("xCat").onchange=catSwitch;$("xSave").onclick=saveExp;$("xCancel").onclick=()=>{endExp();$("xMsg").textContent=""};$("smSave").onclick=saveSm;$("smCancel").onclick=()=>{endSm();$("smMsg").textContent=""};$("pSave").onclick=savePay;$("xlist").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.c!==undefined){d.open?sOpen.add(d.dataset.c):sOpen.delete(d.dataset.c)}},true);
 $("tpSave").onclick=async()=>{const m=$("tpmsg"),u=sess(),p=num($("tpIn").value);m.className="msg er";if(!u||!u.admin)return;if(!(p>0)){m.textContent="Enter a valid price.";return}
-  try{await store.put(P+"/set","tp",p);m.className="msg ok";m.textContent="Ticket price saved.";$("tpIn").value=""}catch(e){m.textContent=why(e)}};
+  try{const o0=+D.set.tp||0;await store.put(P+"/set","tp",p);logAct("edit","Ticket price",inr(o0)+" → "+inr(p));m.className="msg ok";m.textContent="Ticket price saved.";$("tpIn").value=""}catch(e){m.textContent=why(e)}};
 $("addRC").onclick=()=>addCat("r","newRC","rcmsg");$("addXC").onclick=()=>addCat("x","newXC","xcmsg");
 $("rcl").onclick=e=>{const b=e.target.closest("[data-dc]");if(b)delCat("r",b.dataset.dc.slice(2))};$("xcl").onclick=e=>{const b=e.target.closest("[data-dc]");if(b)delCat("x",b.dataset.dc.slice(2))};
 $("rlist").onclick=async e=>{const u=sess(),b=e.target.closest("button");if(!b||!u)return;
   if(b.dataset.re&&cEd(u))editRev(b.dataset.re);
-  if(b.dataset.rd&&u.admin&&confirm("Delete this revenue entry?"))try{await store.del(P+"/rev",b.dataset.rd)}catch(x){alert(why(x))}
-  if(b.dataset.sd&&u.admin&&confirm("Delete this sponsor?"))try{await store.del(P+"/sponsors",b.dataset.sd)}catch(x){alert(why(x))}};
+  if(b.dataset.rd&&u.admin&&confirm("Delete this revenue entry?"))try{const o=D.rev[b.dataset.rd]||{};await store.del(P+"/rev",b.dataset.rd);logAct("delete",o.cat==="sponsors"?"Sponsor amount":"Other revenue",(o.name||"?")+" · "+inr(o.amt||0))}catch(x){alert(why(x))}
+  if(b.dataset.sd&&u.admin&&confirm("Delete this sponsor?"))try{const o=D.sp[b.dataset.sd]||{};await store.del(P+"/sponsors",b.dataset.sd);logAct("delete","Sponsor",o.name||"?")}catch(x){alert(why(x))}};
 $("xfl").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;xf=b.dataset.f;document.querySelectorAll("#xfl .fc").forEach(x=>x.classList.toggle("on",x===b));draw()};
 $("xlist").onclick=async e=>{const u=sess(),b=e.target.closest("button");if(!b||!u)return;
-  if(b.dataset.pay&&cEd(u)){tab("Entry");esub("exp");$("pSel").value=b.dataset.pay;$("pBox").scrollIntoView({behavior:"smooth"})}
+  if(b.dataset.pay&&cEd(u)){tab("Entry");esub("exp");clrSel();$("pSel").value=b.dataset.pay;$("pBox").scrollIntoView({behavior:"smooth"})}
   if(b.dataset.xe&&cEd(u))editExp(b.dataset.xe);
   if(b.dataset.me&&cEd(u))editSm(b.dataset.me);
-  if(b.dataset.md&&u.admin&&confirm("Delete this small item?"))try{await store.del(P+"/small",b.dataset.md)}catch(x){alert(why(x))}
-  if(b.dataset.xd&&u.admin&&confirm("Delete this expenditure and its payments?"))try{await store.del(P+"/exp",b.dataset.xd)}catch(x){alert(why(x))}};
+  if(b.dataset.md&&u.admin&&confirm("Delete this small item?"))try{const o=D.sm[b.dataset.md]||{};await store.del(P+"/small",b.dataset.md);logAct("delete","Others item",(o.item||"?")+" · "+inr(o.amt||0))}catch(x){alert(why(x))}
+  if(b.dataset.xd&&u.admin&&confirm("Delete this expenditure and its payments?"))try{const o=D.exp[b.dataset.xd]||{};await store.del(P+"/exp",b.dataset.xd);logAct("delete","Expenditure",(o.dealer||"?")+" · "+inr(o.cost||0))}catch(x){alert(why(x))}};
 $("addUser").onclick=addUser;$("ulist").onclick=userAct;
-$("ulist").onchange=async e=>{const s=e.target.closest("select[data-s]"),u=sess();if(!s||!u||!u.admin)return;try{await store.upd("users",s.dataset.s,{acc:s.value});renderUsers()}catch(x){alert(why(x))}};
+$("ulist").onchange=async e=>{const s=e.target.closest("select[data-s]"),u=sess();if(!s||!u||!u.admin)return;try{await store.upd("users",s.dataset.s,{acc:s.value});logAct("edit","Login",((ucache[s.dataset.s]||{}).name||s.dataset.s)+" ("+s.dataset.s+") · access → "+LV[s.value]);renderUsers()}catch(x){alert(why(x))}};
 $("cred").onclick=e=>{const b=e.target.closest("#copyCred");if(b)copyTxt(lastCred,b)};
+[["qOv","ov",()=>draw()],["qRev","rev",()=>draw()],["qExp","exp",()=>draw()],["qAcc","acc",()=>paintUsers()],["qLog","log",()=>drawLog()],["qSp","sp",()=>fillCats()],["qPay","pay",()=>fillCats()]].forEach(([id,k,fn])=>$(id).addEventListener("input",()=>{Q[k]=$(id).value.trim();fn()}));
+$("ovw").onclick=e=>{const b=e.target.closest("button[data-go]");if(!b)return;const k=b.dataset.go==="Revenue"?"rev":"exp",id=k==="rev"?"qRev":"qExp";Q[k]=Q.ov;$(id).value=Q.ov;tab(b.dataset.go)};
+$("lfl").onclick=e=>{const b=e.target.closest("button[data-l]");if(!b)return;lf=b.dataset.l;document.querySelectorAll("#lfl .fc").forEach(x=>x.classList.toggle("on",x===b));drawLog()};
 document.querySelectorAll("img.logo").forEach(i=>i.src=LOGO);
 {const l=document.createElement("link");l.rel="icon";l.href=LOGO;document.head.appendChild(l)}
 {const e=$("embers");for(let i=0;i<18;i++){const p=document.createElement("span"),z=3+Math.random()*7;p.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;e.appendChild(p)}}
