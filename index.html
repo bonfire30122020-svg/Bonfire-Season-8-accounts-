@@ -655,6 +655,10 @@ document.querySelectorAll('input[type=password]').forEach(function(i){
 .dn circle.on{stroke-width:8px;filter:drop-shadow(0 0 1.4px #0005) saturate(1.25)}
 .dn circle.off{opacity:.28}
 .dn text{pointer-events:none}
+.slot{min-height:112px;display:flex;flex-direction:column;justify-content:center;margin-bottom:6px}
+.slot .hint{margin:0;text-align:center;font-size:13px;color:#8a6f5f}
+.slot .sel{margin:0;cursor:default;pointer-events:none;border-bottom:0}
+.slot .sel.on{transform:none}
 .lg,.hb{position:relative;cursor:pointer;border-radius:14px;margin:0 -8px;padding-left:8px;padding-right:8px;-webkit-tap-highlight-color:transparent;transition:transform .4s cubic-bezier(.34,1.8,.5,1),background .25s,box-shadow .3s,opacity .25s}
 .lg.on,.hb.on{transform:scale(1.025);z-index:2;background:#fff;box-shadow:0 14px 28px -12px var(--c),0 0 0 1.5px var(--c)}
 .lg.off,.hb.off{opacity:.5}
@@ -681,6 +685,7 @@ function intro(card){
   dn.animate([{transform:"rotate(-200deg) scale(.4)",opacity:0},{transform:"none",opacity:1}],{duration:1200,easing:spring});
   dn.querySelectorAll("circle[data-i]").forEach((c,i)=>c.animate([{strokeDasharray:"0 100"},{strokeDasharray:c.getAttribute("stroke-dasharray")}],{duration:900,delay:250+i*130,easing:"cubic-bezier(.3,.8,.3,1)",fill:"backwards"}));
 }
+const HINT='<p class="hint">Tap a slice to see its details here</p>';
 function prep(){
   root.querySelectorAll(".card").forEach(card=>{
     const h=card.querySelector("h2");if(!h||!card.querySelector(".lb"))return;
@@ -688,6 +693,8 @@ function prep(){
     card.querySelectorAll(".dn title").forEach(t=>t.remove());
     card.querySelectorAll("[data-tip]").forEach(r=>{const t=document.createElement("div");t.className="tip";const s=document.createElement("span");s.textContent=r.dataset.tip;t.append(s);r.append(t)});
     if(fresh&&!calm.matches)intro(card);
+    const w=card.querySelector(".dnw");
+    if(w&&!card.querySelector(".slot")){const d=document.createElement("div");d.className="slot";d.innerHTML=HINT;w.after(d)}
   });
 }
 new MutationObserver(prep).observe(root,{childList:true});
@@ -696,8 +703,8 @@ if(view)new MutationObserver(()=>{if(view.classList.contains("hide"))seen.clear(
 
 /* one selection per card: donut slice and list row stay in step */
 function pick(card,el){
-  const rows=[...card.querySelectorAll(".lg,.hb")],dn=card.querySelector(".dn"),i=el?el.dataset.i:null;
-  rows.forEach(r=>{const on=!!el&&(r===el||(i!=null&&r.dataset.i===i));r.classList.toggle("on",on);r.classList.toggle("off",!!el&&!on)});
+  const rows=[...card.querySelectorAll(".lg:not(.sel),.hb")],dn=card.querySelector(".dn"),i=el?el.dataset.i:null;
+  rows.forEach(r=>{const on=!!el&&(r===el||(i!=null&&r.dataset.i===i));const inChart=!!el&&el.tagName==="circle";r.classList.toggle("on",on&&!inChart);r.classList.toggle("off",!!el&&!on&&!inChart)});
   if(!dn)return;
   const segs=[...dn.querySelectorAll("circle[data-i]")],hit=segs.find(c=>c.dataset.i===i);
   let from=0;
@@ -707,6 +714,14 @@ function pick(card,el){
     c.style.transform=on&&segs.length>1&&!calm.matches?`translate(${Math.sin(a)*1.5}px,${-Math.cos(a)*1.5}px)`:"";
   });
   dn.classList.toggle("live",!!hit);
+  const slot=card.querySelector(".slot"),row=el&&el.tagName==="circle"&&rows.find(r=>r.dataset.i===i);
+  if(slot&&slot.dataset.i!==(row?i:"")){
+    slot.dataset.i=row?i:"";
+    if(row){
+      const c=row.cloneNode(true);c.classList.add("sel","on");c.classList.remove("off");c.removeAttribute("tabindex");slot.replaceChildren(c);
+      if(!calm.matches)c.animate([{opacity:0,transform:"translateY(-14px) scale(.9)"},{opacity:1,transform:"none"}],{duration:450,easing:spring});
+    }else slot.innerHTML=HINT;
+  }
   const t=[...dn.querySelectorAll("text:not(.nm)")];
   t.forEach(x=>{if(x.dataset.o==null)x.dataset.o=x.textContent});
   let nm=dn.querySelector(".nm");
