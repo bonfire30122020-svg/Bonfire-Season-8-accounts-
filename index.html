@@ -655,8 +655,8 @@ document.querySelectorAll('input[type=password]').forEach(function(i){
 .dn circle.on{stroke-width:8px;filter:drop-shadow(0 0 1.4px #0005) saturate(1.25)}
 .dn circle.off{opacity:.28}
 .dn text{pointer-events:none}
-.slot{min-height:112px;display:flex;flex-direction:column;justify-content:center;margin-bottom:6px}
-.slot .hint{margin:0;text-align:center;font-size:13px;color:#8a6f5f}
+.slot{display:flex;flex-direction:column;justify-content:center;margin-bottom:6px}
+.slot:empty{display:none}
 .slot .sel{margin:0;cursor:default;pointer-events:none;border-bottom:0}
 .slot .sel.on{transform:none}
 .lg,.hb{position:relative;cursor:pointer;border-radius:14px;margin:0 -8px;padding-left:8px;padding-right:8px;-webkit-tap-highlight-color:transparent;transition:transform .4s cubic-bezier(.34,1.8,.5,1),background .25s,box-shadow .3s,opacity .25s}
@@ -685,7 +685,7 @@ function intro(card){
   dn.animate([{transform:"rotate(-200deg) scale(.4)",opacity:0},{transform:"none",opacity:1}],{duration:1200,easing:spring});
   dn.querySelectorAll("circle[data-i]").forEach((c,i)=>c.animate([{strokeDasharray:"0 100"},{strokeDasharray:c.getAttribute("stroke-dasharray")}],{duration:900,delay:250+i*130,easing:"cubic-bezier(.3,.8,.3,1)",fill:"backwards"}));
 }
-const HINT='<p class="hint">Tap a slice to see its details here</p>';
+const HINT='';
 function prep(){
   root.querySelectorAll(".card").forEach(card=>{
     const h=card.querySelector("h2");if(!h||!card.querySelector(".lb"))return;
