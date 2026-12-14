@@ -332,10 +332,10 @@ const stamp=(old,u)=>{const n=isoNow();return{by:old?old.by:u.name,byId:old?old.
 const edited=x=>x.upd&&x.at&&Date.parse(x.upd)-Date.parse(x.at)>2000;
 const trail=(x,u,who)=>{if(!u.admin||!x||!x.at)return"";let t="Added"+(who?" by "+esc(who):"")+" \u00b7 "+esc(fmt(x.at));if(edited(x))t+=" | Edited"+(x.updBy?" by "+esc(x.updBy):"")+" \u00b7 "+esc(fmt(x.upd));return`<div class="trail">\ud83d\udd58 ${t}</div>`};
 /* charts */
-const donut=(rows,tot,lab)=>{const r=15.915;let off=25;return`<svg viewBox="0 0 42 42" class="dn" role="img" aria-label="${esc(lab)} by category"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#f6ebdc" stroke-width="6"/>`+rows.filter(x=>x.v>0).map(x=>{const p=x.v/tot*100,c=`<circle cx="21" cy="21" r="${r}" fill="none" stroke="${x.c}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"><title>${esc(x.k)}: ${inr(x.v)} (${p.toFixed(1)}%)</title></circle>`;off-=p;return c}).join("")+`<text x="21" y="20.6" text-anchor="middle" font-size="3.2" font-weight="700" fill="#2a1810">${inr(tot)}</text><text x="21" y="25" text-anchor="middle" font-size="2.4" fill="#8a6f5f">${esc(lab)}</text></svg>`};
+const donut=(rows,tot,lab)=>{const r=15.915;let off=25;return`<svg viewBox="0 0 42 42" class="dn" role="img" aria-label="${esc(lab)} by category"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#f6ebdc" stroke-width="6"/>`+rows.filter(x=>x.v>0).map((x,i)=>{const p=x.v/tot*100,c=`<circle data-i="${i}" data-k="${esc(x.k)}" data-v="${inr(x.v)}" data-p="${p.toFixed(1)}" cx="21" cy="21" r="${r}" fill="none" stroke="${x.c}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"><title>${esc(x.k)}: ${inr(x.v)} (${p.toFixed(1)}%)</title></circle>`;off-=p;return c}).join("")+`<text x="21" y="20.6" text-anchor="middle" font-size="3.2" font-weight="700" fill="#2a1810">${inr(tot)}</text><text x="21" y="25" text-anchor="middle" font-size="2.4" fill="#8a6f5f">${esc(lab)}</text></svg>`};
 const chartCard=(title,rows,lab,pm)=>{rows=rows.sort((a,b)=>b.v-a.v).map((x,i)=>({...x,c:PAL[i%PAL.length]}));const tot=sum(rows.map(x=>x.v));
   if(!rows.length)return`<div class="card"><h2>${title}</h2><div class="empty">Nothing yet.</div></div>`;
-  return`<div class="card"><h2>${title}</h2>${tot>0?`<div class="dnw">${donut(rows,tot,lab)}</div>`:""}${rows.map(x=>{const pc=tot>0?x.v/tot*100:0,w=pm?(x.v>0?Math.min(100,x.p/x.v*100):0):pc;return`<div class="lg"><i style="background:${x.c}"></i><span class="ln">${esc(x.k)}<em>${pc.toFixed(1)}%</em></span><b>${inr(x.v)}</b><div class="lb"><u style="width:${w}%;background:${x.c}"></u></div>${pm?`<small>${inr(x.p)} paid of ${inr(x.v)}</small>`:""}</div>`}).join("")}</div>`};
+  return`<div class="card"><h2>${title}</h2>${tot>0?`<div class="dnw">${donut(rows,tot,lab)}</div>`:""}${rows.map((x,i)=>{const pc=tot>0?x.v/tot*100:0,w=pm?(x.v>0?Math.min(100,x.p/x.v*100):0):pc;return`<div class="lg" tabindex="0" data-i="${i}" data-tip="${pm?(x.v-x.p>0?inr(x.v-x.p)+" still to pay":"Fully paid")+" \u00b7 "+Math.round(w)+"% cleared":pc.toFixed(1)+"% of all revenue"}" style="--c:${x.c}"><i style="background:${x.c}"></i><span class="ln">${esc(x.k)}<em>${pc.toFixed(1)}%</em></span><b>${inr(x.v)}</b><div class="lb"><u style="width:${w}%;background:${x.c}"></u></div>${pm?`<small>${inr(x.p)} paid of ${inr(x.v)}</small>`:""}</div>`}).join("")}</div>`};
 /* overview search across revenue + expenditure */
 function ovFind(u,q){
   const R=[];
@@ -421,7 +421,7 @@ function drawOv(u){
   h+=`<div class="sg">${full?`<div class="stat" style="grid-column:1/-1"><small>In hand (money we have now)</small><b>${hand<0?"-":""}${inr(Math.abs(hand))}</b><div class="s" style="margin-top:4px">Revenue received minus expenditure paid so far</div></div>`:""}${st("Total budget",bud)}${full?st("Total revenue",rv):""}${st("Total expenditure",pd)}${st("Payable (dues)",due)}</div>`;
   const grp=(items,names,vf,pf)=>{const m={};items.forEach(x=>{(m[x.cat]=m[x.cat]||[]).push(x)});return Object.entries(m).map(([k,a])=>({k:(names[k]||{name:"(removed)"}).name,v:sum(a.map(vf)),p:sum(a.map(pf))}))};
   const bars=[full&&["Revenue",rv,"#1f9d55"],["Budget",bud,"#F7931E"],["Paid",pd,"#B5179E"],["Payable",due,"#E8453C"]].filter(Boolean),mx=Math.max(1,...bars.map(x=>x[1]));
-  h+=`<div class="card"><h2>${full?"Revenue vs expenditure":"Expenditure at a glance"}</h2>${bars.map(([k,v,c])=>`<div class="hb"><span>${k}</span><div class="lb"><u style="width:${Math.max(0,v)/mx*100}%;background:${c}"></u></div><b>${inr(v)}</b></div>`).join("")}</div>`;
+  h+=`<div class="card"><h2>${full?"Revenue vs expenditure":"Expenditure at a glance"}</h2>${bars.map(([k,v,c])=>`<div class="hb" tabindex="0" data-tip="${k===bars[0][0]?"Comparison starts here":(bars[0][1]>0?Math.round(v/bars[0][1]*100):0)+"% of "+bars[0][0].toLowerCase()}" style="--c:${c}"><span>${k}</span><div class="lb"><u style="width:${Math.max(0,v)/mx*100}%;background:${c}"></u></div><b>${inr(v)}</b></div>`).join("")}</div>`;
   h+=chartCard("Expenditure by category",grp(E,ecats(),x=>+x.cost||0,x=>paid(x)),"Budget",true);
   if(full){const rr=grp(Object.values(D.rev),rcats(),x=>+x.amt||0,x=>+x.amt||0);rr.push({k:"Tickets (auto: "+NP+" x "+inr(+D.set.tp||0)+")",v:tkRev(),p:tkRev()});h+=chartCard("Revenue by category",rr,"Revenue",false)}
   $("ovw").innerHTML=h;
@@ -647,5 +647,99 @@ document.querySelectorAll('input[type=password]').forEach(function(i){
   var b=document.createElement('button');b.type='button';b.className='pwtg';b.textContent='Show';b.setAttribute('aria-label','Show password');
   b.onclick=function(){var h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show';b.setAttribute('aria-label',h?'Hide password':'Show password')};
   w.appendChild(b)});
+</script>
+<style>
+.dn{overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+.dn.live{transform:scale(1.07)}
+.dn circle[data-i]{transition:transform .45s cubic-bezier(.34,1.9,.5,1),stroke-width .45s cubic-bezier(.34,1.9,.5,1),opacity .25s,filter .25s}
+.dn circle.on{stroke-width:8px;filter:drop-shadow(0 0 1.4px #0005) saturate(1.25)}
+.dn circle.off{opacity:.28}
+.dn text{pointer-events:none}
+.lg,.hb{position:relative;cursor:pointer;border-radius:14px;margin:0 -8px;padding-left:8px;padding-right:8px;-webkit-tap-highlight-color:transparent;transition:transform .4s cubic-bezier(.34,1.8,.5,1),background .25s,box-shadow .3s,opacity .25s}
+.lg.on,.hb.on{transform:scale(1.025);z-index:2;background:#fff;box-shadow:0 14px 28px -12px var(--c),0 0 0 1.5px var(--c)}
+.lg.off,.hb.off{opacity:.5}
+.lg i{transition:transform .5s cubic-bezier(.34,2,.5,1)}.lg.on i{transform:scale(1.5) rotate(135deg)}
+.lg .lb,.hb .lb{transition:height .35s cubic-bezier(.34,2,.5,1)}.lg.on .lb{height:12px}.hb.on .lb{height:20px}
+.lb u{position:relative;overflow:hidden}
+.lb u::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#fffc 50%,#0000 70%);transform:translateX(-100%)}
+.on .lb u::after{animation:shine 1.1s ease-in-out infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.tip{grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s,opacity .3s}
+.tip>span{overflow:hidden;min-height:0;font-size:12.5px;font-weight:700;color:var(--ink,#2a1810)}
+.hb .tip>span{font-weight:700;color:#2a1810}
+.on>.tip{grid-template-rows:1fr;opacity:1}
+@media (prefers-reduced-motion:reduce){.dn.live,.lg.on,.hb.on{transform:none}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById("ovw");if(!root)return;
+const calm=matchMedia("(prefers-reduced-motion:reduce)"),seen=new Map();
+const spring="cubic-bezier(.22,1.35,.36,1)";
+function intro(card){
+  card.querySelectorAll(".lb u").forEach((u,i)=>u.animate([{width:"0%"},{width:u.style.width}],{duration:1100,delay:200+i*90,easing:spring,fill:"backwards"}));
+  const dn=card.querySelector(".dn");if(!dn)return;
+  dn.animate([{transform:"rotate(-200deg) scale(.4)",opacity:0},{transform:"none",opacity:1}],{duration:1200,easing:spring});
+  dn.querySelectorAll("circle[data-i]").forEach((c,i)=>c.animate([{strokeDasharray:"0 100"},{strokeDasharray:c.getAttribute("stroke-dasharray")}],{duration:900,delay:250+i*130,easing:"cubic-bezier(.3,.8,.3,1)",fill:"backwards"}));
+}
+function prep(){
+  root.querySelectorAll(".card").forEach(card=>{
+    const h=card.querySelector("h2");if(!h||!card.querySelector(".lb"))return;
+    const sig=card.textContent,key=h.textContent,fresh=seen.get(key)!==sig;seen.set(key,sig);
+    card.querySelectorAll(".dn title").forEach(t=>t.remove());
+    card.querySelectorAll("[data-tip]").forEach(r=>{const t=document.createElement("div");t.className="tip";const s=document.createElement("span");s.textContent=r.dataset.tip;t.append(s);r.append(t)});
+    if(fresh&&!calm.matches)intro(card);
+  });
+}
+new MutationObserver(prep).observe(root,{childList:true});
+const view=document.getElementById("vOverview");
+if(view)new MutationObserver(()=>{if(view.classList.contains("hide"))seen.clear()}).observe(view,{attributes:true,attributeFilter:["class"]});
+
+/* one selection per card: donut slice and list row stay in step */
+function pick(card,el){
+  const rows=[...card.querySelectorAll(".lg,.hb")],dn=card.querySelector(".dn"),i=el?el.dataset.i:null;
+  rows.forEach(r=>{const on=!!el&&(r===el||(i!=null&&r.dataset.i===i));r.classList.toggle("on",on);r.classList.toggle("off",!!el&&!on)});
+  if(!dn)return;
+  const segs=[...dn.querySelectorAll("circle[data-i]")],hit=segs.find(c=>c.dataset.i===i);
+  let from=0;
+  segs.forEach(c=>{
+    const p=+c.getAttribute("stroke-dasharray").split(" ")[0],a=(from+p/2)/100*Math.PI*2;from+=p;
+    const on=c===hit;c.classList.toggle("on",on);c.classList.toggle("off",!!hit&&!on);
+    c.style.transform=on&&segs.length>1&&!calm.matches?`translate(${Math.sin(a)*1.5}px,${-Math.cos(a)*1.5}px)`:"";
+  });
+  dn.classList.toggle("live",!!hit);
+  const t=[...dn.querySelectorAll("text:not(.nm)")];
+  t.forEach(x=>{if(x.dataset.o==null)x.dataset.o=x.textContent});
+  let nm=dn.querySelector(".nm");
+  if(!nm){nm=document.createElementNS("http://www.w3.org/2000/svg","text");nm.setAttribute("class","nm");for(const[k,v]of Object.entries({x:21,y:16.2,"text-anchor":"middle","font-size":2.3,"font-weight":700}))nm.setAttribute(k,v);dn.append(nm)}
+  const k=hit?hit.dataset.k:"";
+  nm.textContent=k.length>17?k.slice(0,16)+"\u2026":k;
+  if(hit)nm.setAttribute("fill",hit.getAttribute("stroke"));
+  t[0].textContent=hit?hit.dataset.v:t[0].dataset.o;
+  t[1].textContent=hit?hit.dataset.p+"%":t[1].dataset.o;
+}
+/* work out the slice from the pointer angle, which is reliable on phones */
+function target(e){
+  const dn=e.target.closest&&e.target.closest(".dn");
+  if(!dn)return e.target.closest?e.target.closest("#ovw .lg,#ovw .hb"):null;
+  const b=dn.getBoundingClientRect(),s=42/b.width,x=(e.clientX-b.left)*s-21,y=(e.clientY-b.top)*s-21,d=Math.hypot(x,y);
+  if(d<10||d>23)return null;
+  const at=(Math.atan2(x,-y)/(Math.PI*2)*100+100)%100;let sum=0;
+  for(const c of dn.querySelectorAll("circle[data-i]")){sum+=+c.getAttribute("stroke-dasharray").split(" ")[0];if(at<=sum)return c}
+  return null;
+}
+const clear=keep=>root.querySelectorAll(".card").forEach(c=>{if(c!==keep&&c.querySelector(".on"))pick(c,null)});
+let last="mouse";
+document.addEventListener("pointerdown",e=>last=e.pointerType,true);
+root.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const el=target(e),card=e.target.closest(".card");clear(card);if(card&&card.querySelector(".lb"))pick(card,el)});
+root.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")clear()});
+document.addEventListener("click",e=>{
+  const el=root.contains(e.target)?target(e):null,card=el&&el.closest(".card");
+  clear(card);if(!el)return;
+  const was=el.classList.contains("on");
+  pick(card,last!=="mouse"&&was?null:el);
+});
+root.addEventListener("focusin",e=>{const r=e.target.closest(".lg,.hb");if(r&&r.matches(":focus-visible"))pick(r.closest(".card"),r)});
+prep();
+})();
 </script>
 </body></html>
